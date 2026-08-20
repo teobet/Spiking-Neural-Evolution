@@ -147,7 +147,7 @@ module Utils
         
         result = xor(result,terms[end])
         
-        return result
+        return [result]
     end
 
     

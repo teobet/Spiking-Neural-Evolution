@@ -55,7 +55,6 @@ module SpikingNeuralEvolution
 
         threshold = evolution_parameters.threshold
         
-        #TODO extend considering multiple outputs
         inputs = UInt16(length(examples[1]))
         outputs = UInt16(length(labels[1]))
     

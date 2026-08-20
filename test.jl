@@ -1,26 +1,47 @@
-inputs = 3
+push!(LOAD_PATH, "src/")
 
-examples = Vector{Vector{Bool}}()
-labels = Vector{Vector{Bool}}()
+using SpikingNeuralEvolutionNew
 
-function f(input::Vector{Bool})
-    return reverse(input)[1:2]
+using DataFrames
+using Statistics
+using Random
+
+println("Starting XOR experiment")
+
+function XOR(inputs::Vector{Bool})
+    return [reduce(xor, inputs)]
 end
 
-combinations = reverse.(Iterators.product(fill(0:1, inputs)...))[:]
+n = UInt16(5)
 
-for j in 1:Int(round((2^inputs) * 1))
-    combination = [bitstring(i)[end] == '1' for i in combinations[j]]
+max_multiplicity = UInt16(2)  # Set the maximum multiplicity for connections
 
-    println(combination)
+evolution_parameters = EvolutionParameters(
+    UInt32(1),    # How many simulations
+    UInt32(10000),    # How many iterations per simulation
+    UInt32(100),    # Min number of random population
+    UInt32(100),   # Max number of random population
+    UInt16(2),     # Min number of random hidden layers
+    UInt16(3),      # Max number of random hidden layers
+    SpikingNeuralEvolutionNew.MaxIterations, # Stopping criteria
+    1.0,    # % of examples
+    1.0     # Threshold
+)
 
-    push!(examples, combination)
-    push!(labels, f(combination))
-end
+    # using the empirically best mutation probabilities found in the 1.4 experiment
+mutation_probabilities = MutationProbabilities(
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7
+)
 
-print("Examples: ")
-println(examples)
-print("Labels: ")
-println(labels)
+println("Starting evolution")
 
-exit(0)
+histories = Evolve(XOR, n, max_multiplicity, evolution_parameters, mutation_probabilities)
+
+println(histories[1][1])

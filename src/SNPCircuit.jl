@@ -190,13 +190,13 @@ module SNPCircuit
     # Arguments
     - `inputs::UInt16`: The number of inputs fed to the circuit.
     - `outputs::UInt16`: The number of output spikes of the circuit.
-    - `min_layers::UInt16`: The minimum number of hidden layers (1 by default). 
-    - `max_layers::UInt16`: The maximum number of hidden layers (2 by default).
+    - `min_layers::UInt16`: The minimum number of hidden layers.
+    - `max_layers::UInt16`: The maximum number of hidden layers.
 
     # Returns
     - `Vector{Bool}`: a vector of output spikes of the circuit`.
     """
-    function GenerateRandomCircuit(inputs::UInt16, outputs::UInt16, min_layers::UInt16 = 0x0001, max_layers::UInt16 = 0x0002)
+    function GenerateRandomCircuit(inputs::UInt16, outputs::UInt16, min_layers::UInt16, max_layers::UInt16)
         # This variable refers to the number of hidden layers
         n_layers = rand(min_layers:max_layers)
         
@@ -356,5 +356,65 @@ module SNPCircuit
             print(io, layer)
         end
     end
+
+# New model starts here
+
+function GenerateRandomNeuron(inputs::UInt16, max_multiplicity::UInt16)
+    possible_input_lines = shuffle(repeat(1:inputs, max_multiplicity))
+    num_input_lines = rand(1:length(possible_input_lines))
+    possible_input_lines = possible_input_lines[1:num_input_lines]
+
+    possible_rules = randperm(num_input_lines + 1) .- 1
+    num_rules = rand(1:length(possible_rules))
+    possible_rules = possible_rules[1:num_rules]
+
+    return Neuron(possible_rules, possible_input_lines, 0)
+end
+
+function GenerateRandomCircuit(inputs::UInt16, outputs::UInt16, min_layers::UInt16, max_layers::UInt16, max_multiplicity::UInt16)
+        # This variable refers to the number of hidden layers
+        n_layers = rand(min_layers:max_layers)
+
+        layers = Vector{LayerOfNeurons}()
+
+        # Hidden layers
+        for i in 1:n_layers
+            # We assume that, when generating a random network, each layer will contain 
+            # x \in {n, n + 1, n + 2} neurons, where n is the number of neurons of the previous layer
+            if i == 1
+                previous_inputs = inputs
+            else
+                previous_inputs = NumberOfNeurons(layers[i-1])
+            end
+
+            n_neurons = rand(previous_inputs:(previous_inputs+2))
+
+            neurons = Vector{Neuron}()
+
+            for _ in 1:n_neurons
+                # Each neuron has random {rules, input_lines, number_of_spikes}
+                push!(neurons, GenerateRandomNeuron(previous_inputs, max_multiplicity))
+            end
+
+            push!(layers, LayerOfNeurons(neurons))
+
+        end
+
+
+        # After adding the hidden layers, each circuit must have an output
+        # layer, which will contain _outputs_ neurons
+
+        neurons = Vector{Neuron}()
+
+        for _ in 1:outputs
+            push!(neurons, GenerateRandomNeuron(NumberOfNeurons(layers[end]), max_multiplicity))
+        end
+
+        push!(layers, LayerOfNeurons(neurons))
+
+        return CircuitOfNeurons(layers)
+    end
+
+    
 
 end #Module
