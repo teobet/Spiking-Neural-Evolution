@@ -12,6 +12,8 @@ cd 1.11\ fitting\ anf\ complete\ f2
 julia Evolution\ parameters\ grid\ search.jl >> out.txt
 cd ..
 
+#--------------------------------------------------------------
+
 cd 2.1\ baseline\ study\ excluding\ mutation\ parity\ n=5
 julia Evolution\ parameters\ grid\ search.jl >> out.txt
 cd ..
@@ -19,6 +21,8 @@ cd ..
 cd 2.2\ baseline\ study\ excluding\ crossover\ parity\ n=5
 julia Evolution\ parameters\ grid\ search.jl >> out.txt
 cd ..
+
+#--------------------------------------------------------------
 
 cd 4.0\ new\ model\ random\ search\ for\ mutation\ probabilites
 julia Initial\ values\ for\ Evolution\ Probabilities.jl >> out.txt

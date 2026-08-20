@@ -81,8 +81,6 @@ end
         end
     end
 
-    println("Fatto con params: $(params), mean: $(mean(final_values)), max: $(maximum(final_values)), successful: $(how_many_successful)")
-
     return (
         UInt32(params[3]),  # Population
         UInt16(params[5]),  # LayersMin
