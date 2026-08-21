@@ -39,7 +39,7 @@ for population in [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120]
                 UInt32(population),   # Max number of random population
                 UInt16(min_hidden),     # Min number of random hidden layers
                 UInt16(max_hidden),      # Max number of random hidden layers
-                SpikingNeuralEvolution.MaxIterations, # Stopping criteria
+                SpikingNeuralEvolutionNew.MaxIterations, # Stopping criteria
                 1.0,    # % of examples
                 1.0     # Threshold
             ])

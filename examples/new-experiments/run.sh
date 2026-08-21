@@ -1,19 +1,5 @@
 #!/bin/bash
 
-cd 1.9\ fitting\ anf\ complete\ f1
-julia Evolution\ parameters\ grid\ search.jl >> out.txt
-cd ..
-
-cd 1.10\ fitting\ anf\ partial\ f2
-julia Evolution\ parameters\ grid\ search.jl >> out.txt
-cd ..
-
-cd 1.11\ fitting\ anf\ complete\ f2
-julia Evolution\ parameters\ grid\ search.jl >> out.txt
-cd ..
-
-#--------------------------------------------------------------
-
 cd 2.1\ baseline\ study\ excluding\ mutation\ parity\ n=5
 julia Evolution\ parameters\ grid\ search.jl >> out.txt
 cd ..

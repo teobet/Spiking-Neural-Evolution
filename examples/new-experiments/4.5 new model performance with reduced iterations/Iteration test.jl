@@ -42,7 +42,7 @@ combinations = [[parse(Float64, element) for element in (Vector{String}(split(sp
         UInt32(120),   # Max number of random population
         UInt16(1),     # Min numbe r of random hidden layers
         UInt16(3),     # Max number of random hidden layers
-        SpikingNeuralEvolution.MaxIterations, # Stopping criteria
+        SpikingNeuralEvolutionNew.MaxIterations, # Stopping criteria
         1.0,    # % of examples
         1.0     # Threshold
     )

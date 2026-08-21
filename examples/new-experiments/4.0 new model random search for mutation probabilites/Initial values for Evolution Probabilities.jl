@@ -55,7 +55,7 @@ random_combinations = [(
         UInt32(120),   # Max number of random population
         UInt16(1),     # Min number of random hidden layers
         UInt16(3),     # Max number of random hidden layers
-        SpikingNeuralEvolution.MaxIterations, # Stopping criteria
+        SpikingNeuralEvolutionNew.MaxIterations, # Stopping criteria
         1.0,    # % of examples
         1.0     # Threshold
     )
