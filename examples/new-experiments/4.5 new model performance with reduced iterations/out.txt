@@ -1,0 +1,10 @@
+Starting fitting with 32 workers on previous 1000 parameter combinations...
+
+=== !200! Iterations Results ===
+Total experiments: 0
+
+Top 1000 results by MeanFitness:
+0×11 DataFrame
+ Row │ NewLayer  RemoveLayer  NewNeuron  RemoveNeuron  NewRule  RemoveRule  NewInput  RemoveInput  MeanFitness  MaxFitness  SuccessfulSimulations
+     │ Float64   Float64      Float64    Float64       Float64  Float64     Float64   Float64      Float64      Float64     UInt16
+─────┴────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
